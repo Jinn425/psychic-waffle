@@ -1,6 +1,6 @@
 [skill]
-name=""
-description=""
-skill_package=""
-project_name=""
-project_description=""
+  skill_package = "snowball-search.skill"
+  name = "snowball-search"
+  description = "基于引文网络的滚雪球文献搜索；当用户需要系统性地搜集某个研究领域的核心文献、追踪相关研究脉络或扩展文献清单时使用"
+  project_name = "文献搜索技能"
+  project_description = "滚雪球文献搜索"
