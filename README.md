@@ -36,32 +36,32 @@ pip install -r requirements.txt
 
 #### Semantic Scholar 搜索
 ```bash
-python scripts/search_papers.py --query "machine learning interpretability" --limit 20
+python snowball-search/scripts/search_papers.py --query "machine learning interpretability" --limit 20
 ```
 
 #### arXiv 搜索
 ```bash
-python scripts/search_arxiv.py --query "machine learning interpretability" --limit 20
+python snowball-search/scripts/search_arxiv.py --query "machine learning interpretability" --limit 20
 ```
 
 ### 2. 引文追溯
 
 ```bash
 # 前向引用（谁引用了这篇文献）
-python scripts/get_citations.py --paper_id "论文ID" --direction forward --limit 10
+python snowball-search/scripts/get_citations.py --paper_id "论文ID" --direction forward --limit 10
 
 # 后向引用（这篇文献引用了谁）
-python scripts/get_citations.py --paper_id "论文ID" --direction backward --limit 10
+python snowball-search/scripts/get_citations.py --paper_id "论文ID" --direction backward --limit 10
 ```
 
 ### 3. 去重排序
 ```bash
-python scripts/deduplicate.py --input_file "合并的文献列表.json" --output_file "最终文献清单.json"
+python snowball-search/scripts/deduplicate.py --input_file "合并的文献列表.json" --output_file "最终文献清单.json"
 ```
 
 ### 4. 生成知识图谱
 ```bash
-python scripts/generate_graph.py --input_file "最终文献清单.json" --output_file "citation_graph.html" --title "主题名称文献引文网络"
+python snowball-search/scripts/generate_graph.py --input_file "最终文献清单.json" --output_file "citation_graph.html" --title "主题名称文献引文网络"
 ```
 
 生成后的 `citation_graph.html` 可在浏览器中打开，支持交互式操作（拖拽、缩放、悬停查看详情）。
@@ -118,19 +118,21 @@ python scripts/generate_graph.py --input_file "最终文献清单.json" --output
 ## 目录结构
 
 ```
-snowball-search/
-├── SKILL.md                 # 入口与指南
-├── scripts/                 # 可执行脚本
-│   ├── search_papers.py     # Semantic Scholar 搜索
-│   ├── search_arxiv.py      # arXiv 搜索
-│   ├── get_citations.py     # 引文追溯
-│   ├── deduplicate.py       # 去重排序
-│   └── generate_graph.py    # 知识图谱生成
-├── references/              # 参考文档
-│   ├── query-guide.md       # 检索式构建指南
-│   └── relevance-criteria.md # 相关性评分标准
+.
+├── README.md                # 项目说明
 ├── requirements.txt         # Python 依赖
-└── README.md                # 项目说明
+├── LICENSE                  # MIT 许可证
+└── snowball-search/
+    ├── SKILL.md                 # 入口与指南
+    ├── scripts/                 # 可执行脚本
+    │   ├── search_papers.py     # Semantic Scholar 搜索
+    │   ├── search_arxiv.py      # arXiv 搜索
+    │   ├── get_citations.py     # 引文追溯
+    │   ├── deduplicate.py       # 去重排序
+    │   └── generate_graph.py    # 知识图谱生成
+    └── references/              # 参考文档
+        ├── query-guide.md       # 检索式构建指南
+        └── relevance-criteria.md # 相关性评分标准
 ```
 
 ## 许可证
